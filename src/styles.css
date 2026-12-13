@@ -1,0 +1,1320 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: #ECE6D9;
+    color: theme('colors.py.ink');
+    font-family: theme('fontFamily.sans');
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
+
+@layer components {
+  /* ============================================================ the canvas */
+
+  /*
+   * 1080px wide, at least 1350 tall (LinkedIn's 4:5), and as tall as the
+   * content needs. Warm paper with faint registration crosses, like an
+   * engineer's notebook.
+   */
+  .post-canvas {
+    @apply relative flex w-[1080px] shrink-0 flex-col overflow-hidden bg-py-paper text-py-ink;
+    min-height: 1350px;
+    padding: 56px 72px 48px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M22 17.5v9M17.5 22h9' stroke='%23E4DBC8' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-size: 44px 44px;
+    background-position: 0 0;
+  }
+
+  /* The big >>> behind the top-right corner. */
+  .post-watermark {
+    @apply pointer-events-none absolute;
+    right: -150px;
+    top: -120px;
+    opacity: 0.06;
+  }
+
+  .post-header {
+    @apply relative flex items-start justify-between gap-8;
+  }
+
+  .post-series {
+    @apply font-mono text-[19px] font-bold uppercase tracking-[0.16em] text-py-navy;
+    margin-top: 2px;
+  }
+
+  .post-credentials {
+    @apply mt-2 text-[20px] font-semibold text-py-ink3;
+  }
+
+  .post-project {
+    @apply flex flex-col items-end border-r-4 border-py-blue pr-5 text-right;
+  }
+
+  .post-project-number {
+    @apply font-mono text-[17px] font-bold uppercase tracking-[0.18em] text-py-blue;
+  }
+
+  .post-project-name {
+    @apply mt-1 text-[27px] font-bold tracking-tight text-py-navy;
+  }
+
+  /* On a client post: "+ the Android app". */
+  .post-project-client {
+    @apply mt-1 font-mono text-[18px] font-semibold text-py-goldInk;
+  }
+
+  .post-title {
+    @apply m-0 text-display text-py-navy;
+  }
+
+  /* The highlighted word: the accent, over a yellow highlighter stroke. */
+  .post-highlight {
+    @apply text-py-blue;
+    background-image: linear-gradient(
+      transparent 60%,
+      theme('colors.py.marker') 60%,
+      theme('colors.py.marker') 92%,
+      transparent 92%
+    );
+  }
+
+  .post-subtitle {
+    @apply mt-5 max-w-[900px] text-subtitle text-py-ink2;
+  }
+
+  .post-center {
+    @apply relative mt-10 flex-1;
+  }
+
+  /* The takeaway, as a """docstring""". */
+  .post-quote {
+    @apply relative m-0 mt-10 flex items-start gap-5 border-t-2 border-py-hair pt-8;
+  }
+
+  .post-quote-mark {
+    @apply shrink-0 font-mono text-[31px] font-bold leading-[1.32] text-py-blue;
+  }
+
+  .post-quote-text {
+    @apply m-0 text-quote text-py-navy;
+  }
+
+  .post-quote-close {
+    @apply whitespace-nowrap font-mono font-bold text-py-blue;
+  }
+
+  .post-footer {
+    @apply relative mt-9 flex items-end justify-between border-t-2 border-py-hair pt-7;
+  }
+
+  .post-author {
+    @apply text-[25px] font-bold text-py-navy;
+  }
+
+  .post-role {
+    @apply mt-1 text-[19px] font-bold uppercase tracking-[0.12em] text-py-ink3;
+  }
+
+  .post-site {
+    @apply mt-2 font-mono text-[18px] font-bold text-py-blue;
+  }
+
+  .post-count {
+    @apply flex flex-col items-end;
+  }
+
+  .post-count-label {
+    @apply font-mono text-[18px] font-bold uppercase tracking-[0.2em] text-py-ink3;
+  }
+
+  .post-count-value {
+    @apply font-mono text-[44px] font-bold leading-none text-py-navy;
+  }
+
+  /* ====================================================== shared pieces */
+
+  .section-label {
+    @apply flex items-center gap-4 font-mono text-label uppercase text-py-ink3;
+  }
+
+  .section-label-rule {
+    @apply h-[2px] flex-1 bg-py-hair;
+  }
+
+  .bullet {
+    @apply mt-[9px] shrink-0 text-py-blue;
+  }
+
+  /* A side note: a yellow rule on its left, like a margin comment. */
+  .layout-note {
+    @apply mt-8 border-l-[5px] border-py-gold pl-5 text-[23px] font-medium leading-snug text-py-ink2;
+  }
+
+  /* ========================================================= projectHero */
+
+  .editions {
+    @apply relative mt-7 grid;
+  }
+
+  /* The line joining the three editions. */
+  .editions::before {
+    content: '';
+    @apply absolute h-[3px] bg-py-line;
+    left: 11px;
+    right: 33%;
+    top: 10px;
+  }
+
+  .edition {
+    @apply relative flex flex-col pr-6;
+  }
+
+  .edition-dot {
+    @apply relative z-10 h-[23px] w-[23px] rounded-full border-[3px] border-py-line bg-py-paper;
+  }
+
+  .edition-platform {
+    @apply mt-5 text-[30px] font-bold text-py-ink2;
+  }
+
+  .edition-stack {
+    @apply mt-1 font-mono text-[19px] font-semibold text-py-ink3;
+  }
+
+  .edition-current .edition-dot {
+    @apply border-py-blue bg-py-blue;
+    box-shadow: 0 0 0 7px theme('colors.py.marker');
+  }
+
+  .edition-current .edition-platform {
+    @apply text-py-blue;
+  }
+
+  .edition-current .edition-stack {
+    @apply text-py-navy;
+  }
+
+  .edition-here {
+    @apply mt-3 self-start bg-py-marker px-3 py-1 font-mono text-[18px] font-bold uppercase tracking-[0.14em] text-py-navy;
+  }
+
+  /* ================================================================ deps */
+
+  .deps {
+    @apply font-mono;
+  }
+
+  .deps-file {
+    @apply mb-3 text-[19px] font-semibold uppercase tracking-[0.14em] text-py-ink3;
+  }
+
+  .deps-key {
+    @apply text-[27px] font-bold text-py-navy;
+  }
+
+  .deps-body {
+    @apply ml-[10px] mt-3 space-y-4 border-l-[3px] border-dashed border-py-line pl-8;
+  }
+
+  .deps-group-title {
+    @apply text-[20px] font-bold uppercase tracking-[0.12em] text-py-blue;
+  }
+
+  .deps-row {
+    @apply mt-1 grid grid-cols-[330px_1fr] items-baseline gap-6;
+  }
+
+  .deps-name {
+    @apply text-[24px] font-bold text-py-navy;
+  }
+
+  .deps-why {
+    @apply font-sans text-[22px] font-medium leading-snug text-py-ink2;
+  }
+
+  .deps-why::before {
+    content: '# ';
+    @apply font-mono font-bold text-py-goldInk;
+  }
+
+  /* =========================================================== endpoints */
+
+  .endpoint-base {
+    @apply mb-2 font-mono text-[21px] font-semibold text-py-ink3;
+  }
+
+  .endpoints {
+    @apply m-0 list-none p-0;
+  }
+
+  .endpoint {
+    @apply grid grid-cols-[118px_1fr_34px] items-baseline gap-x-6 border-b-2 border-py-hair py-[15px] last:border-b-0;
+  }
+
+  .endpoint-on {
+    @apply bg-py-tint;
+    box-shadow: inset 5px 0 0 theme('colors.py.gold');
+    margin-left: -20px;
+    padding-left: 20px;
+  }
+
+  .endpoint-method {
+    @apply font-mono text-[22px] font-bold tracking-[0.04em];
+  }
+
+  .method-get {
+    @apply text-py-green;
+  }
+  .method-post {
+    @apply text-py-blue;
+  }
+  .method-patch {
+    @apply text-py-amber;
+  }
+  .method-delete {
+    @apply text-py-coral;
+  }
+  .method-ws {
+    @apply text-py-violet;
+  }
+
+  .endpoint-path {
+    @apply block font-mono text-[26px] font-semibold text-py-navy;
+    overflow-wrap: anywhere;
+  }
+
+  .endpoint-param {
+    @apply text-py-goldInk;
+  }
+
+  .endpoint-what {
+    @apply mt-1 block text-[22px] font-medium leading-snug text-py-ink2;
+  }
+
+  .endpoint-auth {
+    @apply self-center text-py-goldInk;
+  }
+
+  .endpoint-legend {
+    @apply mt-5 flex items-center gap-3 font-mono text-[18px] font-semibold text-py-ink3;
+  }
+
+  .endpoint-legend svg {
+    @apply text-py-goldInk;
+  }
+
+  /* ============================================================== bridge */
+
+  .bridge-row {
+    @apply grid items-baseline gap-x-5 border-b-2 border-py-hair py-[22px] last:border-b-0;
+  }
+
+  .bridge-head {
+    @apply border-b-[3px] border-py-navy pb-3 pt-0;
+  }
+
+  .bridge-col {
+    @apply font-mono text-label uppercase text-py-ink3;
+  }
+
+  .bridge-col-on {
+    @apply text-py-blue;
+  }
+
+  .bridge-concept {
+    @apply text-[26px] font-bold leading-tight text-py-navy;
+  }
+
+  .bridge-value {
+    @apply font-mono text-[22px] font-medium leading-snug text-py-ink2;
+  }
+
+  /* The column the post is about: bold, blue, on the highlighter (per line). */
+  .bridge-value-on {
+    @apply text-[23px] font-bold text-py-blue;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    background-image: linear-gradient(
+      transparent 58%,
+      theme('colors.py.marker') 58%,
+      theme('colors.py.marker') 94%,
+      transparent 94%
+    );
+  }
+
+  /* ================================================================ tree */
+
+  .tree-root,
+  .tree-children {
+    @apply m-0 list-none p-0;
+  }
+
+  .tree-children {
+    @apply ml-[14px];
+  }
+
+  .tree-children > .tree-node {
+    @apply relative pl-[46px];
+  }
+
+  /* The elbow from the parent's rail into this node. */
+  .tree-children > .tree-node::before {
+    content: '';
+    @apply absolute left-0 top-0 w-[34px] rounded-bl-[12px] border-b-[3px] border-l-[3px] border-py-line;
+    height: 26px;
+  }
+
+  /* The rail continuing down to the next sibling. */
+  .tree-children > .tree-node::after {
+    content: '';
+    @apply absolute bottom-0 left-0 border-l-[3px] border-py-line;
+    top: 24px;
+  }
+
+  .tree-children > .tree-node:last-child::after {
+    display: none;
+  }
+
+  .tree-children > .tree-node-on::before {
+    @apply border-py-blue;
+  }
+
+  .tree-row {
+    @apply flex min-h-[50px] flex-wrap items-center gap-x-4 gap-y-1 py-[3px];
+  }
+
+  .tree-label {
+    @apply font-mono text-[26px] font-bold text-py-navy;
+  }
+
+  .tree-node-on > .tree-row > .tree-label {
+    @apply bg-py-marker px-2 text-py-blue;
+  }
+
+  .tree-kind {
+    @apply border-2 border-py-line px-2 py-[2px] font-mono text-[19px] font-bold uppercase tracking-[0.08em] text-py-ink2;
+  }
+
+  .tree-node-on > .tree-row > .tree-kind {
+    @apply border-py-blue text-py-blue;
+  }
+
+  .tree-note {
+    @apply font-mono text-[22px] font-medium text-py-ink3;
+  }
+
+  /* ============================================================ pipeline */
+
+  .pipeline {
+    @apply grid grid-cols-1;
+  }
+
+  .pipeline-with-return {
+    @apply grid-cols-[1fr_120px] gap-6;
+  }
+
+  .pipeline-steps {
+    @apply relative m-0 list-none p-0;
+  }
+
+  /* The main rail, behind the nodes. */
+  .pipeline-steps::before {
+    content: '';
+    @apply absolute w-[3px] bg-py-blue;
+    left: 13px;
+    top: 22px;
+    bottom: 44px;
+  }
+
+  .pipeline-step {
+    @apply relative grid grid-cols-[30px_1fr] gap-7 pb-7 last:pb-0;
+  }
+
+  .pipeline-node {
+    @apply relative z-10 mt-[9px] h-[30px] w-[30px] rounded-full border-[4px] border-py-blue bg-py-paper;
+  }
+
+  .pipeline-step:first-child .pipeline-node {
+    @apply bg-py-blue;
+  }
+
+  .pipeline-label {
+    @apply font-mono text-[32px] font-bold text-py-navy;
+  }
+
+  .pipeline-layer {
+    @apply font-mono text-[19px] font-bold uppercase tracking-[0.14em] text-py-blue;
+  }
+
+  .pipeline-detail {
+    @apply mt-1 text-body text-py-ink2;
+  }
+
+  .pipeline-return {
+    @apply relative flex justify-center;
+  }
+
+  /* The dashed rail coming back up. */
+  .pipeline-return::before {
+    content: '';
+    @apply absolute border-l-[3px] border-dashed border-py-gold;
+    top: 22px;
+    bottom: 30px;
+  }
+
+  .pipeline-return-head {
+    @apply absolute top-0 h-0 w-0;
+    border-left: 13px solid transparent;
+    border-right: 13px solid transparent;
+    border-bottom: 22px solid theme('colors.py.gold');
+  }
+
+  .pipeline-return-label {
+    @apply relative z-10 self-center bg-py-paper py-3 font-mono text-[20px] font-bold uppercase tracking-[0.2em] text-py-blue;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  /* =========================================================== broadcast */
+
+  .broadcast-source {
+    @apply mx-auto flex w-fit flex-col items-center border-b-[5px] border-py-blue bg-py-marker px-10 pb-5 pt-4;
+  }
+
+  .broadcast-source-title {
+    @apply font-mono text-[40px] font-bold text-py-navy;
+  }
+
+  .broadcast-source-detail {
+    @apply mt-1 text-[23px] font-semibold text-py-ink2;
+  }
+
+  .broadcast-stem {
+    @apply mx-auto h-[56px] w-[5px] bg-py-blue;
+  }
+
+  .broadcast-bus {
+    @apply absolute top-0 h-[5px] bg-py-blue;
+  }
+
+  .broadcast-listeners {
+    @apply m-0 grid list-none gap-6 p-0;
+  }
+
+  .broadcast-listener {
+    @apply flex flex-col items-center text-center;
+  }
+
+  .broadcast-drop {
+    @apply relative h-[76px] w-[5px] bg-py-blue;
+  }
+
+  .broadcast-drop::after {
+    content: '';
+    @apply absolute h-0 w-0;
+    left: -10px;
+    bottom: -18px;
+    border-left: 12.5px solid transparent;
+    border-right: 12.5px solid transparent;
+    border-top: 20px solid theme('colors.py.blue');
+  }
+
+  .broadcast-listener-title {
+    @apply mt-9 font-mono text-[32px] font-bold text-py-navy;
+  }
+
+  .broadcast-listener-detail {
+    @apply mt-2 max-w-[280px] text-[23px] font-medium leading-snug text-py-ink2;
+  }
+
+  /* ============================================================== versus */
+
+  .versus {
+    @apply grid grid-cols-[1fr_auto_1fr] gap-10;
+  }
+
+  .versus-side {
+    @apply min-w-0;
+  }
+
+  .versus-title {
+    @apply font-mono text-[44px] font-bold leading-tight text-py-ink2;
+  }
+
+  .versus-side-on .versus-title {
+    @apply text-py-blue;
+    background-image: linear-gradient(
+      transparent 62%,
+      theme('colors.py.marker') 62%,
+      theme('colors.py.marker') 94%,
+      transparent 94%
+    );
+    width: fit-content;
+  }
+
+  .versus-tag {
+    @apply mt-2 font-mono text-[19px] font-bold uppercase tracking-[0.12em] text-py-ink3;
+  }
+
+  .versus-point {
+    @apply flex items-start gap-4 text-body text-py-ink2;
+  }
+
+  .versus-side-on .versus-point {
+    @apply text-py-ink;
+  }
+
+  .versus-point-mark {
+    @apply w-[22px] shrink-0 text-center font-bold text-py-ink3;
+  }
+
+  .versus-side-on .versus-point-mark {
+    @apply text-py-blue;
+  }
+
+  .versus-divider {
+    @apply relative flex w-[3px] justify-center bg-py-hair;
+  }
+
+  .versus-divider span {
+    @apply absolute top-[90px] bg-py-paper py-3 font-mono text-[20px] font-bold uppercase text-py-ink3;
+  }
+
+  .versus-verdict {
+    @apply mt-12 border-t-2 border-py-hair pt-8 text-lead text-py-navy;
+  }
+
+  /* ================================================================ code */
+
+  .code-panel {
+    @apply overflow-hidden border-2 border-py-hair bg-py-panel;
+    border-radius: 14px;
+  }
+
+  .code-tab-row {
+    @apply flex border-b-2 border-py-hair bg-py-paper px-4 pt-3;
+  }
+
+  .code-tab {
+    @apply border-b-[3px] border-py-blue px-4 pb-3 font-mono text-[19px] font-bold text-py-navy;
+  }
+
+  .code-body {
+    @apply py-4;
+  }
+
+  .code-line {
+    @apply grid grid-cols-[64px_1fr] items-center pr-6;
+    min-height: 35px;
+  }
+
+  .code-line-marked {
+    @apply bg-py-tint;
+    box-shadow: inset 4px 0 0 theme('colors.py.blue');
+  }
+
+  .code-gutter {
+    @apply flex justify-end pr-5 font-mono text-[17px] font-medium text-py-line;
+  }
+
+  .code-text {
+    @apply whitespace-pre font-mono text-[21px] font-medium text-py-ink;
+  }
+
+  .code-pin {
+    @apply inline-flex h-[28px] w-[28px] items-center justify-center rounded-full bg-py-blue font-mono text-[15px] font-bold text-white;
+  }
+
+  .code-pin-note {
+    @apply mt-[3px] h-[32px] w-[32px] shrink-0 text-[17px];
+  }
+
+  /* A light syntax theme: Python blue keywords, yellow-ink decorators. */
+  .code-text .token.keyword,
+  .code-text .token.boolean {
+    @apply text-py-blue;
+    font-weight: 600;
+  }
+  .code-text .token.class-name,
+  .code-text .token.builtin {
+    @apply text-py-type;
+  }
+  .code-text .token.decorator,
+  .code-text .token.decorator .token.punctuation {
+    @apply text-py-goldInk;
+    font-weight: 600;
+  }
+  .code-text .token.triple-quoted-string {
+    @apply italic text-py-green;
+  }
+  .code-text .token.string {
+    @apply text-py-green;
+  }
+  .code-text .token.comment {
+    @apply italic text-py-ink3;
+  }
+  .code-text .token.number {
+    @apply text-py-violet;
+  }
+  .code-text .token.function {
+    @apply text-py-navy;
+    font-weight: 700;
+  }
+  .code-text .token.annotation,
+  .code-text .token.metadata {
+    @apply text-py-amber;
+  }
+  .code-text .token.punctuation,
+  .code-text .token.operator {
+    @apply text-py-ink2;
+  }
+
+  /* ============================================================= pitfall */
+
+  .pitfall {
+    @apply relative m-0 list-none p-0;
+  }
+
+  .pitfall::before {
+    content: '';
+    @apply absolute w-[3px] bg-py-hair;
+    left: 25px;
+    top: 30px;
+    bottom: 60px;
+  }
+
+  .pitfall-stage {
+    @apply relative grid grid-cols-[54px_1fr] gap-7 pb-8 last:pb-0;
+  }
+
+  .pitfall-mark {
+    @apply relative z-10 flex h-[54px] w-[54px] items-center justify-center rounded-full font-mono text-[26px] font-bold text-white;
+  }
+
+  .pitfall-trap .pitfall-mark {
+    @apply bg-py-coral;
+  }
+  .pitfall-consequence .pitfall-mark {
+    @apply bg-py-amber;
+  }
+  .pitfall-fix .pitfall-mark {
+    @apply bg-py-green;
+  }
+
+  .pitfall-label {
+    @apply font-mono text-[19px] font-bold uppercase tracking-[0.16em];
+  }
+  .pitfall-trap .pitfall-label {
+    @apply text-py-coral;
+  }
+  .pitfall-consequence .pitfall-label {
+    @apply text-py-amber;
+  }
+  .pitfall-fix .pitfall-label {
+    @apply text-py-green;
+  }
+
+  .pitfall-title {
+    @apply mt-1 text-[30px] font-bold leading-tight text-py-navy;
+  }
+
+  .pitfall-body {
+    @apply mt-2 text-body text-py-ink2;
+  }
+
+  /* =============================================================== stats */
+
+  .stats {
+    @apply m-0 grid;
+  }
+
+  .stat {
+    @apply flex flex-col justify-start border-l-2 border-py-hair px-8 first:border-l-0 first:pl-0;
+  }
+
+  .stat-value {
+    @apply order-first m-0 font-mono text-[104px] font-bold leading-none tracking-tight;
+  }
+
+  .stat-label {
+    @apply mt-3 text-[24px] font-bold text-py-ink2;
+  }
+
+  /* =========================================================== checklist */
+
+  .checklist {
+    @apply mt-6 list-none p-0;
+  }
+
+  .checklist-item {
+    @apply flex items-start gap-5 border-b-2 border-py-hair py-5 text-body text-py-ink last:border-b-0;
+  }
+
+  .checklist-mark {
+    @apply w-[30px] shrink-0 text-center text-[28px] font-bold leading-[1.3] text-py-blue;
+  }
+
+  /* ========================================================== reflection */
+
+  .reflection-statement {
+    @apply text-[44px] font-bold leading-[1.15] tracking-tight text-py-navy;
+  }
+
+  .reflection-points {
+    @apply m-0 list-none space-y-6 p-0;
+  }
+
+  .reflection-point {
+    @apply grid grid-cols-[70px_1fr] items-baseline text-lead text-py-ink;
+  }
+
+  .reflection-index {
+    @apply font-mono text-[26px] font-bold text-py-blue;
+  }
+
+  /* ========================================================== truthTable */
+
+  .truth {
+    @apply w-full border-collapse;
+  }
+
+  .truth th {
+    @apply border-b-[3px] border-py-navy pb-3 pr-6 text-left font-mono text-label uppercase text-py-ink3;
+  }
+
+  .truth th.truth-result-head {
+    @apply text-py-blue;
+  }
+
+  .truth td {
+    @apply border-b-2 border-py-hair py-4 pr-6 align-top font-mono text-[23px] font-bold text-py-navy;
+  }
+
+  .truth td.truth-result {
+    @apply pr-0 font-sans text-[24px] font-bold;
+  }
+
+  .truth tr.truth-row-on td {
+    @apply bg-py-tint;
+  }
+
+  .truth tr.truth-row-on td:first-child {
+    box-shadow: inset 4px 0 0 theme('colors.py.blue');
+    @apply pl-4;
+  }
+
+  /* ============================================================ sequence */
+
+  .seq-heads {
+    @apply grid;
+  }
+
+  .seq-actor {
+    @apply mx-auto border-b-4 border-py-navy px-3 pb-2 text-center font-mono text-[23px] font-bold text-py-navy;
+  }
+
+  .seq-body {
+    @apply relative pb-2 pt-6;
+  }
+
+  .seq-lifeline {
+    @apply absolute bottom-0 top-0 border-l-[3px] border-dashed border-py-line;
+    transform: translateX(-1.5px);
+  }
+
+  .seq-steps {
+    @apply relative m-0 list-none space-y-5 p-0;
+  }
+
+  .seq-step {
+    @apply relative;
+  }
+
+  .seq-label {
+    @apply block px-3 text-center font-mono text-[21px] font-bold leading-snug text-py-navy;
+  }
+
+  .seq-detail {
+    @apply mt-1 block px-3 text-center text-[19px] font-medium leading-snug text-py-ink2;
+  }
+
+  .seq-line {
+    @apply relative mt-2 block h-[4px] bg-py-blue;
+  }
+
+  .seq-line::after {
+    content: '';
+    @apply absolute h-0 w-0;
+    top: -8px;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+  }
+
+  .seq-line-right::after {
+    right: -2px;
+    border-left: 17px solid theme('colors.py.blue');
+  }
+
+  .seq-line-left::after {
+    left: -2px;
+    border-right: 17px solid theme('colors.py.blue');
+  }
+
+  /* A step inside one actor: a note on its lifeline. */
+  .seq-self {
+    @apply relative z-10 border-2 border-py-line bg-py-paper py-2;
+    border-radius: 10px;
+  }
+
+  .seq-fail .seq-label {
+    @apply text-py-coral;
+  }
+  .seq-fail .seq-line {
+    @apply bg-py-coral;
+  }
+  .seq-fail .seq-line-right::after {
+    border-left-color: theme('colors.py.coral');
+  }
+  .seq-fail .seq-line-left::after {
+    border-right-color: theme('colors.py.coral');
+  }
+  .seq-fail .seq-self {
+    @apply border-py-coral;
+  }
+
+  .seq-ok .seq-label {
+    @apply text-py-green;
+  }
+  .seq-ok .seq-line {
+    @apply bg-py-green;
+  }
+  .seq-ok .seq-line-right::after {
+    border-left-color: theme('colors.py.green');
+  }
+  .seq-ok .seq-line-left::after {
+    border-right-color: theme('colors.py.green');
+  }
+  .seq-ok .seq-self {
+    @apply border-py-green;
+  }
+
+  /* ================================================================ fork */
+
+  .fork-node {
+    @apply mx-auto flex w-fit max-w-[760px] flex-col items-center px-8 text-center;
+  }
+
+  .fork-node-now {
+    @apply border-b-[5px] border-py-blue bg-py-marker pb-4 pt-3;
+  }
+
+  .fork-now-tag {
+    @apply font-mono text-[18px] font-bold uppercase tracking-[0.16em] text-py-blue;
+  }
+
+  .fork-title {
+    @apply font-mono text-[32px] font-bold text-py-navy;
+  }
+
+  .fork-detail {
+    @apply mt-1 text-[23px] font-medium leading-snug text-py-ink2;
+  }
+
+  .fork-stem {
+    @apply relative mx-auto block h-[40px] w-[5px] bg-py-blue;
+  }
+
+  .fork-stem-long {
+    @apply h-[70px];
+  }
+
+  .fork-question {
+    @apply absolute left-[22px] top-1/2 -translate-y-1/2 whitespace-nowrap font-mono text-[19px] font-bold uppercase tracking-[0.12em] text-py-ink3;
+  }
+
+  .fork-bus {
+    @apply absolute top-0 h-[5px] bg-py-blue;
+  }
+
+  .fork-outcomes {
+    @apply m-0 grid list-none gap-10 p-0;
+  }
+
+  .fork-outcome {
+    @apply flex flex-col items-center text-center;
+  }
+
+  .fork-drop {
+    @apply h-[44px] w-[5px];
+  }
+
+  .fork-mark {
+    @apply flex h-[52px] w-[52px] items-center justify-center rounded-full font-mono text-[26px] font-bold text-white;
+  }
+
+  .fork-outcome-title {
+    @apply mt-4 font-mono text-[29px] font-bold;
+  }
+
+  .fork-outcome-detail {
+    @apply mt-2 max-w-[400px] text-[23px] font-medium leading-snug text-py-ink2;
+  }
+
+  .fork-ok .fork-drop,
+  .fork-ok .fork-mark {
+    @apply bg-py-green;
+  }
+  .fork-ok .fork-outcome-title {
+    @apply text-py-green;
+  }
+  .fork-fail .fork-drop,
+  .fork-fail .fork-mark {
+    @apply bg-py-coral;
+  }
+  .fork-fail .fork-outcome-title {
+    @apply text-py-coral;
+  }
+
+  /* ============================================================ timeline */
+
+  .timeline {
+    @apply relative m-0 list-none p-0;
+  }
+
+  /* The rail, behind the dots. */
+  .timeline::before {
+    content: '';
+    @apply absolute w-[4px] bg-py-line;
+    left: 149px;
+    top: 16px;
+    bottom: 16px;
+  }
+
+  .timeline-entry {
+    @apply relative grid grid-cols-[124px_52px_1fr] items-start gap-x-0 pb-8 last:pb-0;
+  }
+
+  .timeline-tag {
+    @apply pr-6 text-right font-mono text-[30px] font-bold leading-[1.15] text-py-ink3;
+  }
+
+  .timeline-dot {
+    @apply relative z-10 mt-[7px] h-[24px] w-[24px] justify-self-center rounded-full border-[4px] border-py-line bg-py-paper;
+  }
+
+  .timeline-title {
+    @apply text-[28px] font-bold leading-tight text-py-navy;
+  }
+
+  .timeline-detail {
+    @apply mt-1 text-[23px] font-medium leading-snug text-py-ink2;
+  }
+
+  .timeline-entry-on .timeline-tag {
+    @apply text-py-blue;
+  }
+
+  .timeline-entry-on .timeline-dot {
+    @apply border-py-blue bg-py-blue;
+    box-shadow: 0 0 0 6px theme('colors.py.marker');
+  }
+
+  /* ========================================================== weekStrip */
+
+  .week-row {
+    @apply grid items-center gap-x-[10px] border-b-2 border-py-hair py-4;
+  }
+
+  .week-head {
+    @apply border-b-[3px] border-py-navy pb-3 pt-0;
+  }
+
+  .week-day-label {
+    @apply text-center font-mono text-label uppercase text-py-ink3;
+  }
+
+  .week-result-label {
+    @apply text-right font-mono text-label uppercase text-py-blue;
+  }
+
+  .week-label {
+    @apply text-[27px] font-bold leading-tight text-py-navy;
+  }
+
+  .week-detail {
+    @apply mt-1 font-mono text-[19px] font-bold text-py-ink3;
+  }
+
+  .week-cell {
+    @apply mx-auto flex h-[52px] w-[52px] items-center justify-center rounded-full font-mono text-[24px] font-bold;
+  }
+
+  .week-cell-small {
+    @apply mx-0 h-[30px] w-[30px] text-[16px];
+  }
+
+  .week-done {
+    @apply bg-py-blue text-white;
+  }
+
+  .week-skipped {
+    @apply border-[3px] border-py-blue bg-py-paper text-py-blue;
+  }
+
+  .week-missed {
+    @apply bg-py-coral text-white;
+  }
+
+  .week-notDue {
+    @apply border-[3px] border-dashed border-py-line bg-transparent;
+  }
+
+  .week-open {
+    @apply border-[3px] border-py-gold bg-py-paper;
+  }
+
+  .week-result {
+    @apply text-right font-mono text-[30px] font-bold text-py-navy;
+  }
+
+  .week-result-broken {
+    @apply text-py-coral;
+  }
+
+  .week-legend {
+    @apply mt-6 flex flex-wrap gap-x-8 gap-y-3;
+  }
+
+  .week-legend-item {
+    @apply flex items-center gap-3 font-mono text-[19px] font-bold text-py-ink2;
+  }
+
+  /* ========================================================= seriesGrid */
+
+  .series-grid {
+    @apply grid gap-x-6;
+  }
+
+  .series-tile {
+    @apply relative border-t-[3px] border-py-hair pb-5 pt-4;
+  }
+
+  .series-tile-on {
+    @apply border-py-blue;
+  }
+
+  .series-number {
+    @apply font-mono text-[19px] font-bold text-py-blue;
+  }
+
+  .series-tile-on .series-number {
+    @apply rounded bg-py-marker px-2 py-0.5;
+  }
+
+  .series-name {
+    @apply mt-1 text-[25px] font-bold leading-tight text-py-navy;
+  }
+
+  .series-concept {
+    @apply mt-1 text-[19px] font-semibold leading-snug text-py-ink2;
+  }
+
+  /* ====================================================== studio chrome */
+
+  .studio-shell {
+    @apply grid min-h-screen grid-cols-[420px_1fr] gap-8 p-8;
+  }
+
+  /* Wide enough for the canvas whatever the window: it scrolls, never shrinks. */
+  .screenshot-shell {
+    @apply flex min-h-screen min-w-[1080px] items-start justify-center bg-py-paper;
+  }
+
+  .canvas-wrap {
+    @apply flex min-w-[1120px] justify-center;
+  }
+
+  .canvas-column {
+    @apply flex w-[1080px] flex-col gap-6;
+  }
+
+  .canvas-column .post-canvas {
+    box-shadow: 0 1px 0 rgba(20, 39, 63, 0.06), 0 30px 70px -30px rgba(20, 39, 63, 0.35);
+  }
+
+  .editor-panel {
+    @apply sticky top-8 max-h-[calc(100vh-4rem)] overflow-y-auto border border-py-hair bg-white p-6;
+    border-radius: 18px;
+  }
+
+  .editor-heading {
+    @apply mb-2 border-b border-py-hair pb-5;
+  }
+
+  .editor-eyebrow {
+    @apply font-mono text-[12px] font-bold uppercase tracking-[0.18em] text-py-blue;
+  }
+
+  .editor-title {
+    @apply mt-1 text-xl font-bold text-py-navy;
+  }
+
+  .editor-section {
+    @apply space-y-4 border-b border-py-hair py-5 last:border-b-0;
+  }
+
+  .editor-label {
+    @apply mb-2 block text-[12px] font-bold uppercase tracking-[0.1em] text-py-ink2;
+  }
+
+  .editor-hint {
+    @apply mt-1.5 block text-[12px] font-medium leading-snug text-py-ink3;
+  }
+
+  .editor-input {
+    @apply w-full rounded-lg border border-py-hair bg-py-paper px-3 py-2.5 text-sm font-medium text-py-ink outline-none transition focus:border-py-blue;
+  }
+
+  .editor-input-error {
+    @apply border-py-coral;
+  }
+
+  .editor-textarea-sm {
+    @apply min-h-[70px] resize-y;
+  }
+
+  .editor-textarea-lg {
+    @apply min-h-[260px] resize-y leading-relaxed;
+  }
+
+  .editor-code {
+    @apply min-h-[320px] resize-y whitespace-pre font-mono text-[12px] leading-relaxed;
+  }
+
+  .post-picker {
+    @apply space-y-1;
+  }
+
+  .post-pick {
+    @apply grid w-full grid-cols-[28px_1fr] gap-x-2 rounded-lg px-3 py-2 text-left transition hover:bg-py-tint;
+  }
+
+  .post-pick-on {
+    @apply bg-py-tint;
+    box-shadow: inset 3px 0 0 theme('colors.py.blue');
+  }
+
+  .post-pick-number {
+    @apply font-mono text-[13px] font-bold text-py-blue;
+  }
+
+  .post-pick-title {
+    @apply truncate text-[13px] font-bold text-py-navy;
+  }
+
+  .post-pick-layout {
+    @apply col-start-2 font-mono text-[11px] text-py-ink3;
+  }
+
+  .post-pick-audience {
+    @apply rounded px-1 font-bold uppercase;
+  }
+
+  .post-pick-audience-both {
+    @apply bg-py-marker text-py-navy;
+  }
+
+  .post-pick-audience-android {
+    @apply bg-py-green text-white;
+  }
+
+  .post-pick-audience-ios {
+    @apply bg-py-navy text-white;
+  }
+
+  .profile-switch {
+    @apply grid grid-cols-2 gap-1 rounded-lg border border-py-hair bg-py-paper p-1;
+  }
+
+  .profile-option {
+    @apply rounded-md px-2 py-2 text-[12px] font-bold text-py-ink2 transition hover:text-py-navy;
+  }
+
+  .profile-option-on {
+    @apply bg-white text-py-blue;
+    box-shadow: 0 1px 2px rgba(20, 39, 63, 0.12);
+  }
+
+  .editor-actions {
+    @apply flex flex-col gap-2;
+  }
+
+  .button-primary {
+    @apply rounded-lg bg-py-blue px-4 py-3 text-sm font-bold text-white transition hover:bg-py-navy;
+  }
+
+  .button-secondary {
+    @apply rounded-lg border border-py-blue px-4 py-2.5 text-sm font-bold text-py-blue transition hover:bg-py-tint;
+  }
+
+  .button-ghost {
+    @apply rounded-lg px-4 py-2 text-sm font-semibold text-py-ink3 transition hover:text-py-coral;
+  }
+
+  .editor-status {
+    @apply text-center font-mono text-[12px] font-bold text-py-ink2;
+  }
+
+  .height-meter {
+    @apply -mt-2 font-mono text-[13px] font-bold text-py-green;
+  }
+
+  .height-meter-over {
+    @apply text-py-coral;
+  }
+
+  .caption-panel {
+    @apply border border-py-hair bg-white p-7;
+    border-radius: 18px;
+  }
+
+  .caption-head {
+    @apply mb-4 flex items-start justify-between gap-4 border-b border-py-hair pb-4;
+  }
+
+  .caption-title {
+    @apply text-[18px] font-bold text-py-navy;
+  }
+
+  .caption-note {
+    @apply mt-1 text-[13px] font-medium text-py-ink3;
+  }
+
+  .caption-text {
+    @apply m-0 whitespace-pre-wrap font-sans text-[16px] leading-relaxed text-py-ink;
+  }
+
+  .caption-missing {
+    @apply rounded-[18px] border-2 border-dashed border-py-coral bg-white p-6 text-[15px] font-semibold text-py-coral;
+  }
+
+  .caption-meta {
+    @apply mt-4 border-t border-py-hair pt-3 font-mono text-[12px] font-bold uppercase tracking-[0.1em] text-py-ink3;
+  }
+}
